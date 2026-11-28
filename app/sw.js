@@ -2,7 +2,7 @@
    CORE: ئەپ و پلان (هەمیشە یەکەم جار لە ئینتەرنێتەوە، ئەگەر نەبوو لە بیرگەوە).
    ASSETS: وێنەکان، پاکێجی وانەکان، فۆنت و کتێبخانەکان (یەکەم جار لە بیرگەوە) — بە گۆڕینی ژمارەی C نەسڕێنەوە.
    پاش هەر گۆڕانکارییەک لە کۆددا ژمارەی C زیاد بکە. */
-const C="amt-econ-v5";
+const C="amt-econ-v6";
 const A="amt-econ-assets";
 const CORE=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./data/plans.json","./data/packs/index.json","./data/assets.json"];
 const CDN=["https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap",
