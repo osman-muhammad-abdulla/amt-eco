@@ -1267,7 +1267,7 @@ function openSyncSettings(){
   const n=$("#syNow"); if(n) n.onclick=()=>{ syncNow().then(()=>openSyncSettings()); };
   const qb=$("#syQR"); if(qb) qb.onclick=async()=>{ try{ await loadLib("qrcode"); }catch(e){ toast("پێویستی بە ئینتەرنێتە بۆ QR"); return; }
     /* لینک و وشەی نهێنی تەنها لە بەشی # ـی لینکەکەدان، کە هەرگیز بۆ سێرڤەر نانێردرێت */
-    const link=location.origin+"/hsh#sync="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key})))));
+    const link=location.origin+location.pathname+"#sync="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key})))));
     $("#syMsg").innerHTML=`<div style="text-align:center"><div style="display:inline-block;background:#fff;padding:10px;border-radius:10px">${qrSVG(link,60)}</div>
       <div class="hint" style="margin-top:6px">📱 بە کامێرای مۆبایل ئەم QR ـە سکان بکە → AMT Eco. دەکرێتەوە و خۆکار دەبەسترێتەوە.<br>⚠️ ئەم QR ـە وشەی نهێنییەکەی تێدایە — وێنەی مەگرە و بە کەسی مەدە.</div></div>`; };
   const o=$("#syOff"); if(o) o.onclick=async()=>{ c.url=""; c.key=""; await store.set(KEY,JSON.stringify(S)); clearTimeout(SYNC.poll); setSyncStatus("off"); closeStudent(); };

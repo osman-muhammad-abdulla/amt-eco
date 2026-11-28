@@ -50,6 +50,7 @@ function run_(p) {
           while (it.hasNext()) { const x = it.next(), n = x.getName();
             if (/^[a-z]+\d+-t[12]-\d+\.json$/.test(n)) out.push({ name:n, id:x.getId(), mod:x.getLastUpdated().getTime(), size:x.getSize() }); }
           const sub = f.getFolders(); while (sub.hasNext()) { const s = sub.next(); if (!/^(old|کۆن)/i.test(s.getName())) walk(s); } };
+        if (!/^[\w-]{20,}$/.test(PACKS_FOLDER)) return out_({ ok:true, packs:[] });   /* پاکێجەکان لە ناو ئەپەکەدان */
         walk(DriveApp.getFolderById(PACKS_FOLDER));
         return out_({ ok:true, packs:out });
       }
@@ -95,4 +96,4 @@ function write_(name, data) {
 }
 
 /* یەکەم جار لە ناو Apps Script ئەمە Run بکە بۆ وەرگرتنی ڕێگەپێدان */
-function setup() { folder_(); DriveApp.getFolderById(PACKS_FOLDER).getName(); Logger.log("✓ ئامادەیە: " + folder_().getUrl()); }
+function setup() { folder_(); if (/^[\w-]{20,}$/.test(PACKS_FOLDER)) DriveApp.getFolderById(PACKS_FOLDER).getName(); Logger.log("✓ ئامادەیە: " + folder_().getUrl()); }
