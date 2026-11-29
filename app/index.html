@@ -1253,6 +1253,7 @@ function openSyncSettings(){
       <p class="hint">📌 یەکەم جار <b>لاپتۆپ</b> ببەستەوە (زانیارییەکان دەنێرێت)، پاشان مۆبایل (زانیارییەکان وەردەگرێت). ئەم دوو شتە لە کەس مەدە.</p>
     </div>
     <div class="m-foot"><button class="btn btn-pri btn-sm" id="sySave">💾 پاشەکەوت و بەستنەوە</button>
+      <label class="btn btn-gh btn-sm" style="cursor:pointer">📷 سکانی QR<input type="file" id="syScan" accept="image/*" capture="environment" style="display:none"></label>
       ${syncOn()?`<button class="btn btn-bz btn-sm" id="syQR">📱 QR بۆ مۆبایل</button><button class="btn btn-gh btn-sm" id="syNow">🔄 ئێستا هاوکات بکە</button><button class="btn btn-gh btn-sm" id="syOff">پچڕاندن</button>`:""}
       <button class="btn btn-gh btn-sm" id="mClose2">داخستن</button></div>`;
   $("#overlay").classList.add("show"); $("#mClose").onclick=$("#mClose2").onclick=closeStudent;
@@ -1270,6 +1271,14 @@ function openSyncSettings(){
     const link=location.origin+location.pathname+"#sync="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key})))));
     $("#syMsg").innerHTML=`<div style="text-align:center"><div style="display:inline-block;background:#fff;padding:10px;border-radius:10px">${qrSVG(link,60)}</div>
       <div class="hint" style="margin-top:6px">📱 بە کامێرای مۆبایل ئەم QR ـە سکان بکە → AMT Eco. دەکرێتەوە و خۆکار دەبەسترێتەوە.<br>⚠️ ئەم QR ـە وشەی نهێنییەکەی تێدایە — وێنەی مەگرە و بە کەسی مەدە.</div></div>`; };
+  const sc=$("#syScan"); if(sc) sc.onchange=async()=>{ const f=sc.files[0]; if(!f) return; $("#syMsg").textContent="… خوێندنەوەی QR";
+    try{ await loadLib("jsQR"); }catch(e){ $("#syMsg").textContent="⚠️ پێویستی بە ئینتەرنێتە."; return; }
+    let o=null; try{ const img=await createImageBitmap(f); const k=Math.min(1,1600/Math.max(img.width,img.height)); const cv=document.createElement("canvas"); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
+      const x=cv.getContext("2d"); x.drawImage(img,0,0,cv.width,cv.height); const d=x.getImageData(0,0,cv.width,cv.height);
+      const q=jsQR(d.data,cv.width,cv.height,{inversionAttempts:"attemptBoth"}); const t=(q&&q.data)||""; const i=t.indexOf("#sync=");
+      if(i>=0) o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(t.slice(i+6)))))); }catch(e){}
+    sc.value=""; if(!o||!o.u||!o.k){ $("#syMsg").textContent="⚠️ QR نەخوێندرایەوە — نزیکتر و ڕوونتر وێنە بگرە."; return; }
+    $("#syUrl").value=o.u; $("#syKey").value=o.k; $("#sySave").click(); };
   const o=$("#syOff"); if(o) o.onclick=async()=>{ c.url=""; c.key=""; await store.set(KEY,JSON.stringify(S)); clearTimeout(SYNC.poll); setSyncStatus("off"); closeStudent(); };
 }
 
