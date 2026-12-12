@@ -1232,6 +1232,22 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&syncOn()
 window.addEventListener("online",()=>{ if(syncOn()) syncNow(); });
 
 /* بەستنەوەی مۆبایل بە سکانی QR: #sync=… (لە ناو لینکەکەدا، بۆ سێرڤەر نانێردرێت) */
+async function namesFromHash(){ const h=location.hash||""; if(!h.startsWith("#n=")) return;
+  /* لینکی ناو: #n=<base64url(deflate-raw(JSON {"10":{"A":["ناو",…]}}))> — ناوەکان تەنها لە ناو لینکەکەدان و ناچنە سەر سێرڤەر */
+  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(isIOS){ try{ const m=document.querySelector('link[rel="manifest"]'); if(m) m.remove(); }catch(e){} }  /* iPhone: Add to Home Screen لینکەکە وەک خۆی هەڵدەگرێت */
+  const tag=h.slice(3,40)+":"+h.length; let done=[]; try{ done=JSON.parse(localStorage.getItem("amteco:nlink")||"[]"); }catch(e){}
+  if(done.includes(tag)) return;
+  try{ let b=h.slice(3).replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b+="=";
+    const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    const txt=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    const o=JSON.parse(txt); const ls={};
+    Object.entries(o).forEach(([g,secs])=>{ ls[g]={}; Object.entries(secs).forEach(([sec,arr])=>{ ls[g][sec]=arr.map(n=>({name:n})); }); });
+    const r=await importTransferOther({format:"amj-transfer",app:"AMT-names",exportedAt:"link",localStorage:{names:JSON.stringify(ls)}});
+    done.push(tag); try{ localStorage.setItem("amteco:nlink",JSON.stringify(done.slice(-20))); }catch(e){}
+    const standalone=(window.navigator.standalone===true)||matchMedia("(display-mode: standalone)").matches;
+    setTimeout(()=>toast("✅ "+kuNum(r.addS)+" ناوی قوتابی زیادکرا"+(isIOS&&!standalone?" · ئێستا: Share ← Add to Home Screen":"")),900);
+  }catch(e){ console.warn("names link",e); setTimeout(()=>toast("⚠️ لینکی ناوەکان نەخوێنرایەوە"),900); } }
 async function syncFromHash(){ const h=location.hash||""; if(!h.startsWith("#sync=")) return;
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
   let o=null; try{ o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(6)))))); }catch(e){}
@@ -6676,6 +6692,7 @@ function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
   if(S.view==="live"&&!syncOn()) S.view="room";
   try{ amtApplySubjects(); amtRunAddons(); }catch(e){ console.warn("amt",e); }
   await syncFromHash();
+  await namesFromHash();
   render();
   startSyncLoop();
   if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{});
