@@ -2,9 +2,9 @@
  *  AMT — هاوکاتکردنی لاپتۆپ و مۆبایل (Google Apps Script)
  *  هەر مامۆستایەک کۆپییەکی جیای ئەم سکریپتە لەسەر هەژماری Googleـی خۆی دادەنێت.
  *
- *  تەنها ئەم دوو دێڕە بگۆڕە:
- *   SECRET       = وشەی نهێنی (لانیکەم ١٢ پیت/ژمارەی ئینگلیزی، بێ بۆشایی)
- *   PACKS_FOLDER = IDـی فۆڵدەری «پاکێجی وانەکان» لە Drive (لە لینکی فۆڵدەرەکە وەریبگرە)
+ *  هیچ شتێک مەگۆڕە. تەنها: Deploy ← New deployment ← Web app (Execute as: Me، Who has access: Anyone) ← Deploy.
+ *  پاشان لینکی Web app لەسەر کۆمپیوتەر بکەرەوە و کلیک لە «🔗 ئەم کۆمپیوتەرە ببەستەوە» بکە.
+ *  وشەی نهێنی خۆکار دروست دەبێت (ئەگەر SECRET وەک خۆی بمێنێتەوە).
  ****************************************************************/
 const SECRET = "CHANGE-ME-amt-2027";
 const PACKS_FOLDER = "PUT-FOLDER-ID-HERE";
@@ -12,15 +12,39 @@ const PACKS_FOLDER = "PUT-FOLDER-ID-HERE";
 /* ---- لێرە بەدواوە هیچ مەگۆڕە ---- */
 const FOLDER_NAME = "AMT-sync";
 
-function doGet(e)  { return run_((e && e.parameter) || {}); }
+function key_() {
+  if (SECRET !== "CHANGE-ME-amt-2027") return SECRET;
+  const pr = PropertiesService.getScriptProperties(); let k = pr.getProperty("secret");
+  if (!k) { k = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "").slice(0, 8); pr.setProperty("secret", k); }
+  return k;
+}
+const APP_URL = "https://osman-muhammad-abdulla.github.io/amt-eco/";
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.op || p.key) return run_(p);
+  /* پەڕەی بەستنەوە: تەنها تا یەکەم ئامێر دەبەسترێتەوە کار دەکات */
+  const pr = PropertiesService.getScriptProperties();
+  let body;
+  if (pr.getProperty("claimed")) {
+    body = '<h2>✅ پێشتر بەستراوەتەوە</h2><p>بۆ بەستنەوەی مۆبایل: لە ئەپی AMTـی سەر کۆمپیوتەر ☁️ ← «📱 QR بۆ مۆبایل»، پاشان لە ئەپی مۆبایل ☁️ ← «📷 سکانی QR».</p>';
+  } else {
+    const tok = Utilities.base64Encode(Utilities.newBlob(JSON.stringify({ u: ScriptApp.getService().getUrl(), k: key_() })).getBytes());
+    const link = APP_URL + "#sync=" + encodeURIComponent(tok);
+    body = '<h2>AMT — بەستنەوەی هاوکاتکردن</h2><p>ئەم پەڕەیە لەسەر <b>کۆمپیوتەر</b> بکەرەوە و کلیک لەم دوگمەیە بکە:</p>'
+      + '<p><a target="_top" href="' + link + '" style="display:inline-block;background:#1F4E79;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-size:20px">🔗 ئەم کۆمپیوتەرە ببەستەوە</a></p>'
+      + '<p style="color:#555">پاشان بۆ مۆبایل: لە ئەپی کۆمپیوتەر ☁️ ← «📱 QR بۆ مۆبایل».</p>';
+  }
+  return HtmlService.createHtmlOutput('<div dir="rtl" style="font-family:Tahoma,sans-serif;max-width:560px;margin:40px auto;text-align:center;line-height:1.8">' + body + '</div>')
+    .setTitle("AMT — بەستنەوە").addMetaTag("viewport", "width=device-width, initial-scale=1");
+}
 function doPost(e) { let p = {}; try { p = JSON.parse(e.postData.contents); } catch (x) {} return run_(p); }
 function out_(o)   { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function run_(p) {
-  if (!p || p.key !== SECRET || SECRET === "CHANGE-ME-amt-2027") return out_({ ok:false, err:"key" });
+  if (!p || !p.key || p.key !== key_()) return out_({ ok:false, err:"key" });
   try {
     switch (p.op) {
-      case "ping": return out_({ ok:true, t:Date.now() });
+      case "ping": { const pr = PropertiesService.getScriptProperties(); if (!pr.getProperty("claimed")) pr.setProperty("claimed", String(Date.now())); return out_({ ok:true, t:Date.now() }); }
       case "poll": return out_({ ok:true, vers:vers_(), live:liveGet_() });
       case "get":  { const V = vers_(); return out_({ ok:true, data:(p.names || []).map(n => ({ name:n, ver:V[n] || 0, data:read_(n) })) }); }
       case "put": {
@@ -95,5 +119,7 @@ function write_(name, data) {
   PropertiesService.getScriptProperties().setProperty("f:" + name, nf.getId());
 }
 
-/* یەکەم جار لە ناو Apps Script ئەمە Run بکە بۆ وەرگرتنی ڕێگەپێدان */
-function setup() { folder_(); if (/^[\w-]{20,}$/.test(PACKS_FOLDER)) DriveApp.getFolderById(PACKS_FOLDER).getName(); Logger.log("✓ ئامادەیە: " + folder_().getUrl()); }
+/* ئەگەر هەموو ئامێرەکان ونبوون: ئەمە Run بکە، پاشان لینکی Web app دووبارە بکەرەوە بۆ بەستنەوەی کۆمپیوتەرێکی نوێ */
+function resetLink() { PropertiesService.getScriptProperties().deleteProperty("claimed"); Logger.log("✓ پەڕەی بەستنەوە دووبارە کراوە"); }
+/* ئارەزوومەندانە: وەرگرتنی ڕێگەپێدان پێش Deploy */
+function setup() { key_(); folder_(); if (/^[\w-]{20,}$/.test(PACKS_FOLDER)) DriveApp.getFolderById(PACKS_FOLDER).getName(); Logger.log("✓ ئامادەیە: " + folder_().getUrl()); }
