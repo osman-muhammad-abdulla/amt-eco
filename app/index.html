@@ -300,6 +300,7 @@ tr:hover td{background:#FCFBF8}
 .les-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .les-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;box-shadow:var(--shadow);transition:.15s;min-height:80px;display:flex;flex-direction:column;gap:5px}
 .les-card:hover{border-color:var(--lapis);transform:translateY(-1px)}
+.les-play{margin-right:auto;white-space:nowrap;background:#5b3a8e;color:#fff;border:none;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}.les-play:hover{background:#4a2e76}
 .les-num{font-family:'Rabar_013','Amiri',serif;font-size:15px;font-weight:700;color:var(--lapis-d)}
 .les-title{font-size:13px;color:var(--ink);font-weight:600;line-height:1.3}
 .les-meta{margin-top:auto;font-size:11.5px;color:var(--ink-faint);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -1835,7 +1836,7 @@ function viewLessons(){
   for(let n=1;n<=lessonMax();n++){
     const les=L[n]; const mats=(les&&les.mats)?les.mats.length:0; const title=(les&&les.title)?les.title:"";
     cards+=`<div class="les-card" data-lesson="${n}">
-      <div class="les-num">وانەی ${n}</div>
+      <div class="les-num" style="display:flex;align-items:center;gap:6px">وانەی ${n}${(les&&((les.slides&&les.slides.length)||les.pack||les.packV))?`<button class="les-play" data-lplay="${n}" title="پێشکەشکردنی سلایدەکان">📽️ پێشکەشکردن</button>`:""}</div>
       <div class="les-title">${title?esc(title):'<span style="color:var(--ink-faint);font-weight:400">بێ ناونیشان</span>'}</div>
       <div class="les-meta">${(les&&(les.pack||les.packV))?`<span class="les-chip" style="background:#e3f5ea;color:#17613a">⭐ ئامادەیە</span>`:(les&&les.title)?"<span>📋 تەنها پلان</span>":""}${mats?`<span class="les-chip">${mats} کەرەستە</span>`:""}${(les&&les.topics&&les.topics.length)?`<span class="les-chip">🧩 ${les.topics.length} بابەت</span>`:""}${(les&&les.slides&&les.slides.length)?`<span class="les-chip">📽️ ${les.slides.length}</span>`:""}${(les&&les.notes)?"<span>📝</span>":""}${(les&&les.homework)?"<span>📋</span>":""}${(les&&les.bookFrom)?`<span class="les-chip">📖 ${kuNum(les.bookFrom)}${les.bookTo?("–"+kuNum(les.bookTo)):""}</span>`:""}</div>
     </div>`;
@@ -3896,6 +3897,7 @@ function openLesson(n){
         <span>تا</span>
         <input class="topic-in" id="lesBkTo" inputmode="numeric" value="${esc(les.bookTo||"")}" placeholder="تا" style="width:70px;text-align:center">
         <button class="btn btn-bz btn-sm" id="lesBkOpen">📖 کردنەوە</button>
+        <button class="btn btn-pri btn-sm" id="lesPlayTop" style="background:#5b3a8e;border-color:#5b3a8e">📽️ پێشکەشکردن</button>
       </div>
       <h4 style="margin:0 0 6px">🎯 میتۆدی وانە <span style="font-weight:400;color:var(--ink-faint);font-size:12px">(کرتە بۆ هەڵبژاردن/لابردن · 📖 بۆ بینینی هەنگاوەکان)</span></h4>
       <div id="lesMeth" style="margin-bottom:6px">${METHOD_KEYS.map(k=>methodChip(k,(les.methods||[]).includes(k))).join("")}</div>
@@ -3973,6 +3975,7 @@ function openLesson(n){
     bindTopicX(row); wrap.appendChild(row); row.querySelector(".ltp-t").focus();
   };
   $("#lesSlides").onclick=()=>{ $("#lesSave").onclick(); openSlides(n); };
+  $("#lesPlayTop").onclick=()=>$("#lesFab").onclick();
   $("#lesFab").onclick=()=>{ $("#lesSave").onclick(); const P=getPack(n); if(P) applyPack(n,P,false); if(!(LES(term,n).slides||[]).length){ toast("ئەم وانەیە هێشتا سلایدی نییە"); return; } closeStudent(); playSlides(term,n); };
   $("#lesAddLink").onclick=()=>{
     const url=$("#lesUrl").value.trim(); if(!url){ toast("لینک بنووسە"); return; }
@@ -5966,6 +5969,7 @@ function bind(){
 
   // lessons
   document.querySelectorAll("[data-lesson]").forEach(c=>c.onclick=()=>openLesson(parseInt(c.dataset.lesson)));
+  document.querySelectorAll("[data-lplay]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); const n=parseInt(b.dataset.lplay), term=S.lessonTerm||"t1"; const P=getPack(n); if(P) applyPack(n,P,false); if(!(LES(term,n).slides||[]).length){ toast("ئەم وانەیە هێشتا سلایدی نییە"); return; } playSlides(term,n); });
   document.querySelectorAll("[data-lterm]").forEach(b=>b.onclick=()=>{S.lessonTerm=b.dataset.lterm; save(); renderMain();});
   const qgb=$("#qgenBtn"); if(qgb) qgb.onclick=openQGen;
   // question bank
