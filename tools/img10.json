@@ -55,6 +55,10 @@
   {
    "img": "img/e10/e10-bk180a.jpg",
    "cap": "کتێب، لاپەڕە ١٧٩"
+  },
+  {
+   "img": "img/e10/e10-u-sdgraph.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-21": [
@@ -87,6 +91,14 @@
   {
    "img": "img/e10/e10-bk13b.jpg",
    "cap": "کتێب، لاپەڕە ١٢"
+  },
+  {
+   "img": "img/e10/e10-u-econcranes.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-econmap.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-20": [
@@ -119,6 +131,10 @@
   {
    "img": "img/e10/e10-u-micro.jpg",
    "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-balance.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-09": [
@@ -139,6 +155,14 @@
   {
    "img": "img/e10/e10-bk55a.jpg",
    "cap": "کتێب، لاپەڕە ٥٤"
+  },
+  {
+   "img": "img/e10/e10-u-factoryfloor.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-robots.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-12": [
@@ -153,6 +177,18 @@
   {
    "img": "img/e10/e10-bk54a.jpg",
    "cap": "کتێب، لاپەڕە ٥٣"
+  },
+  {
+   "img": "img/e10/e10-u-welders.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-tractor.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-workers.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-14": [
@@ -167,6 +203,14 @@
   {
    "img": "img/e10/e10-bk63a.jpg",
    "cap": "کتێب، لاپەڕە ٦٢"
+  },
+  {
+   "img": "img/e10/e10-u-carplant.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-steelmill.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-22": [
@@ -251,6 +295,10 @@
   {
    "img": "img/e10/e10-bk80a.jpg",
    "cap": "کتێب، لاپەڕە ٧٩"
+  },
+  {
+   "img": "img/e10/e10-u-professions.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-19": [
@@ -291,6 +339,10 @@
   {
    "img": "img/e10/e10-bk131a.jpg",
    "cap": "کتێب، لاپەڕە ١٣٠"
+  },
+  {
+   "img": "img/e10/e10-u-stockexch.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-27": [
@@ -307,12 +359,24 @@
   {
    "img": "img/e10/e10-bk139a.jpg",
    "cap": "کتێب، لاپەڕە ١٣٨"
+  },
+  {
+   "img": "img/e10/e10-u-office.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-31": [
   {
    "img": "img/e10/e10-bk141a.jpg",
    "cap": "کتێب، لاپەڕە ١٤٠"
+  },
+  {
+   "img": "img/e10/e10-u-fruitmarket.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-shopkeeper.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-08": [
@@ -405,36 +469,80 @@
   {
    "img": "img/e10/e10-bk219a.jpg",
    "cap": "کتێب، لاپەڕە ٢١٨"
+  },
+  {
+   "img": "img/e10/e10-u-sdscale.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-sdseesaw.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-35": [
   {
    "img": "img/e10/e10-bk220a.jpg",
    "cap": "کتێب، لاپەڕە ٢١٩"
+  },
+  {
+   "img": "img/e10/e10-u-supplyshift.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-sdglobes.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-03": [
   {
    "img": "img/e10/e10-bk9a.jpg",
    "cap": "کتێب، لاپەڕە ٨"
+  },
+  {
+   "img": "img/e10/e10-u-econcranes.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-04": [
   {
    "img": "img/e10/e10-bk95a.jpg",
    "cap": "کتێب، لاپەڕە ٩٤"
+  },
+  {
+   "img": "img/e10/e10-u-econgrowth.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-15": [
   {
    "img": "img/e10/e10-bk37a.jpg",
    "cap": "کتێب، لاپەڕە ٣٦"
+  },
+  {
+   "img": "img/e10/e10-u-services.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-callcenter.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-transport.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-34": [
   {
    "img": "img/e10/e10-bk177a.jpg",
    "cap": "کتێب، لاپەڕە ١٧٦"
+  },
+  {
+   "img": "img/e10/e10-u-transport2.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e10/e10-u-transport.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-05": [
@@ -485,6 +593,30 @@
   {
    "img": "img/e10/e10-bk200a.jpg",
    "cap": "کتێب، لاپەڕە ١٩٩"
+  }
+ ],
+ "t1-32": [
+  {
+   "img": "img/e10/e10-u-seller.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t1-35": [
+  {
+   "img": "img/e10/e10-u-transport3.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-36": [
+  {
+   "img": "img/e10/e10-u-sdmarket.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-37": [
+  {
+   "img": "img/e10/e10-u-sdbalance.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ]
 }

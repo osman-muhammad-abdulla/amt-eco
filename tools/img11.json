@@ -45,6 +45,14 @@
   {
    "img": "img/e11/e11-bk24a.jpg",
    "cap": "کتێب، لاپەڕە ٢٣"
+  },
+  {
+   "img": "img/e11/e11-u-globecoins.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e11/e11-u-currencies.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-07": [
@@ -83,6 +91,10 @@
   {
    "img": "img/e11/e11-bk37a.jpg",
    "cap": "کتێب، لاپەڕە ٣٦"
+  },
+  {
+   "img": "img/e11/e11-u-cardpay.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-11": [
@@ -263,6 +275,10 @@
   {
    "img": "img/e11/e11-inv-factors.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ١٨٤)"
+  },
+  {
+   "img": "img/e11/e11-u-coinsteps.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-15": [
@@ -275,6 +291,10 @@
   {
    "img": "img/e11/e11-invest-plant.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ١٨٣)"
+  },
+  {
+   "img": "img/e11/e11-u-growthplants.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-18": [
@@ -383,6 +403,10 @@
   {
    "img": "img/e11/e11-waste.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ٢٤٣): بەفیڕۆدان"
+  },
+  {
+   "img": "img/e11/e11-u-fruitmarket.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-38": [
@@ -427,6 +451,58 @@
   {
    "img": "img/e11/e11-bk219a.jpg",
    "cap": "کتێب، لاپەڕە ٢١٨"
+  },
+  {
+   "img": "img/e11/e11-u-calculator.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t1-17": [
+  {
+   "img": "img/e11/e11-u-cashmachine.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t1-20": [
+  {
+   "img": "img/e11/e11-u-stockexch.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t1-23": [
+  {
+   "img": "img/e11/e11-u-farmloan.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t1-28": [
+  {
+   "img": "img/e11/e11-u-card.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-11": [
+  {
+   "img": "img/e11/e11-u-piggy.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-13": [
+  {
+   "img": "img/e11/e11-u-coinplant.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-17": [
+  {
+   "img": "img/e11/e11-u-carplant.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-19": [
+  {
+   "img": "img/e11/e11-u-office.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ]
 }

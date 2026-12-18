@@ -13,6 +13,10 @@
   {
    "img": "img/e12/e12-gavel.jpg",
    "cap": "هەڵسەنگاندنی یەکەی دووەم (کتێب، لاپەڕە ٣٢)"
+  },
+  {
+   "img": "img/e12/e12-u-uparrow.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-15": [
@@ -69,6 +73,10 @@
   {
    "img": "img/e12/e12-bk155a.jpg",
    "cap": "کتێب، لاپەڕە ١٥٤"
+  },
+  {
+   "img": "img/e12/e12-u-refinery.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-25": [
@@ -81,6 +89,14 @@
   {
    "img": "img/e12/e12-bk178a.jpg",
    "cap": "کتێب، لاپەڕە ١٧٧"
+  },
+  {
+   "img": "img/e12/e12-u-containers.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e12/e12-u-transport2.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-31": [
@@ -107,12 +123,20 @@
   {
    "img": "img/e12/e12-bk259a.jpg",
    "cap": "کتێب، لاپەڕە ٢٥٨"
+  },
+  {
+   "img": "img/e12/e12-u-robots.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-01": [
   {
    "img": "img/e12/e12-realnominal.jpg",
    "cap": "داهاتی ڕاستەقینە و نەختینەیی (کتێب، لاپەڕە ١٤)"
+  },
+  {
+   "img": "img/e12/e12-u-econgrowth.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-03": [
@@ -165,6 +189,10 @@
   {
    "img": "img/e12/e12-prices.jpg",
    "cap": "نرخی سێ شمەک (کتێب، لاپەڕە ٣٩)"
+  },
+  {
+   "img": "img/e12/e12-u-fruitmarket.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-17": [
@@ -205,6 +233,14 @@
   {
    "img": "img/e12/e12-unemptable.jpg",
    "cap": "خشتەی تێکڕای بێکاری (کتێب، لاپەڕە ٥٥)"
+  },
+  {
+   "img": "img/e12/e12-u-crowd.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e12/e12-u-workers.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-26": [
@@ -241,6 +277,10 @@
   {
    "img": "img/e12/e12-phillips.jpg",
    "cap": "هێڵکاری چەماوەی فیلیپس (کتێب، لاپەڕە ٦٢)"
+  },
+  {
+   "img": "img/e12/e12-u-dollardown.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-32": [
@@ -289,6 +329,10 @@
   {
    "img": "img/e12/e12-evasion.jpg",
    "cap": "خۆدزینەوە لە باجدان (کتێب، لاپەڕە ١٠٠)"
+  },
+  {
+   "img": "img/e12/e12-u-law.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-46": [
@@ -415,6 +459,10 @@
   {
    "img": "img/e12/e12-trade-policy.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ١٩٨)"
+  },
+  {
+   "img": "img/e12/e12-u-cardpay.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-36": [
@@ -439,6 +487,14 @@
   {
    "img": "img/e12/e12-bop-laptop.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ٢١٥)"
+  },
+  {
+   "img": "img/e12/e12-u-currencies.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e12/e12-u-globecoins.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-47": [
@@ -499,6 +555,10 @@
   {
    "img": "img/e12/e12-excavation.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ٢٤٣)"
+  },
+  {
+   "img": "img/e12/e12-u-farmloan.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t2-59": [
@@ -533,6 +593,10 @@
   {
    "img": "img/e12/e12-bk34a.jpg",
    "cap": "کتێب، لاپەڕە ٣٣"
+  },
+  {
+   "img": "img/e12/e12-u-emptywallet.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ],
  "t1-21": [
@@ -675,6 +739,42 @@
   {
    "img": "img/e12/e12-excavation.jpg",
    "cap": "وێنەی کتێب (لاپەڕە ٢٤٣)"
+  },
+  {
+   "img": "img/e12/e12-u-harvest.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-02": [
+  {
+   "img": "img/e12/e12-u-calculator.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-46": [
+  {
+   "img": "img/e12/e12-u-trade.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e12/e12-u-trade2.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-56": [
+  {
+   "img": "img/e12/e12-u-uphill.jpg",
+   "cap": "وێنەی دەرەکی"
+  }
+ ],
+ "t2-57": [
+  {
+   "img": "img/e12/e12-u-growthplants.jpg",
+   "cap": "وێنەی دەرەکی"
+  },
+  {
+   "img": "img/e12/e12-u-econgrowth.jpg",
+   "cap": "وێنەی دەرەکی"
   }
  ]
 }
