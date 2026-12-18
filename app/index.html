@@ -2228,6 +2228,10 @@ function parseSubs(txt){ // هەر دێڕێک: 0:05 دەق   یان   1:02:10 د
 }
 function subsToText(a){ return (a||[]).map(([s,t])=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")+" "+t).join("\n"); }
 function spYtHTML(sl){
+  if(sl.yt && !ytId(sl.yt)){ const u=String(sl.yt); const note=sl.ytNote?`<div class="sp-cap">${esc(sl.ytNote)}</div>`:"";
+    if(/facebook\.com|fb\.watch/i.test(u)) return `<div class="sp-media sp-yt"><div class="sp-ytbox"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:none"></iframe></div>${note}<div class="sp-cap"><a href="${esc(u)}" target="_blank" style="color:#F0C75E">🔗 کردنەوە لە فەیسبووک</a></div></div>`;
+    if(/\.(mp4|webm|ogg)(\?|$)/i.test(u)) return `<div class="sp-media"><video src="${esc(u)}" controls playsinline></video>${note}</div>`;
+    return `<div class="sp-media" style="font-size:16px"><a href="${esc(u)}" target="_blank" style="color:#F0C75E">🔗 کردنەوەی ڤیدیۆکە</a>${note}</div>`; }
   return `<div class="sp-media sp-yt"><div class="sp-ytbox"><div id="spYt"></div></div>
     ${(sl.subs&&sl.subs.length)?`<div class="sp-sub" id="spSub"></div>`:""}
     ${sl.ytNote?`<div class="sp-cap">${esc(sl.ytNote)}</div>`:""}</div>`;
