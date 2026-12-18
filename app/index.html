@@ -548,6 +548,10 @@ tr:hover td{background:#FCFBF8}
 .prep-t{font-size:19px;font-weight:700;color:var(--lapis-d)}.prep-meta{margin-top:6px;font-size:13px}
 .prep-done{background:var(--green-soft);color:var(--green);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .prep-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pr-fab{position:fixed;left:18px;bottom:18px;z-index:120;background:#5b3a8e;color:#fff;border:none;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+.pr-fab:hover{background:#4a2e76}
+@media print{.pr-fab{display:none!important}}
+@media (max-width:700px){.pr-fab{bottom:104px;padding:12px 18px;font-size:16px}}
 .prep-sec{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
 .prep-sec h4{margin:0 0 6px;color:var(--lapis-d);font-size:15px}.prep-sec ol,.prep-sec ul{margin:4px 0;padding-inline-start:22px;line-height:1.9;font-size:14px}
 .prep-sec p{margin:4px 0;line-height:1.9;font-size:14px}.prep-a{color:var(--green);font-size:13px}
@@ -3342,7 +3346,7 @@ function openPrep(n){ seLogBump("prep");
     <div class="m-foot">
       ${pk?`<button class="btn ${done?"btn-gh":"btn-pri"} btn-sm" id="prDone">${done?"↩️ لابردنی نیشانەی تەواوبوون":"✓ ئەم وانەیە وترایەوە"}</button>`:""}
       <button class="btn ${pk?"btn-gh":"btn-pri"} btn-sm" id="prClaude">🤖 ${pk?"نوێکردنەوە":"ئامادەکردن"} لە Claude</button>
-      <button class="btn btn-gh btn-sm" id="mClose2">داخستن</button></div>`;
+      <button class="btn btn-gh btn-sm" id="mClose2">داخستن</button></div>${pk?`<button class="pr-fab" id="prFab" title="پێشکەشکردنی سلایدەکان">📽️ پێشکەشکردن</button>`:""}`;
   $("#overlay").classList.add("show");
   $("#mClose").onclick=$("#mClose2").onclick=closeStudent;
   $("#prClaude").onclick=()=>claudePrep(n);
@@ -3351,6 +3355,7 @@ function openPrep(n){ seLogBump("prep");
   document.querySelectorAll("#modal [data-mk]").forEach(b=>b.onclick=()=>openMethodGuide(n));
   if(!pk) return;
   $("#prSlides").onclick=()=>{ closeStudent(); playSlides(term,n); };
+  if($("#prFab")) $("#prFab").onclick=()=>{ closeStudent(); playSlides(term,n); };
   $("#prFlow").onclick=()=>{ closeStudent(); openFlowSetup(); setTimeout(()=>{ document.querySelectorAll("#flowPick input").forEach(c=>{ c.checked=String(c.value).split(":")[0]===String(n); }); },50); };
   $("#prCall").onclick=()=>{ closeStudent(); callPick=null; openCall(); };
   $("#prBook").onclick=()=>bookOpen(String(pk.pages[0]));
@@ -3930,7 +3935,7 @@ function openLesson(n){
       <button class="btn btn-pri btn-sm" id="lesSave">پاشەکەوتی وانە</button>
       <button class="btn btn-bz btn-sm" id="lesSlides">📽️ پێشکەشکردن</button>
       <button class="btn btn-gh btn-sm" id="mClose2">داخستن</button>
-    </div>`;
+    </div><button class="pr-fab" id="lesFab" title="پێشکەشکردنی سلایدەکان">📽️ پێشکەشکردن</button>`;
   $("#overlay").classList.add("show");
   $("#mClose").onclick=$("#mClose2").onclick=closeStudent;
 
@@ -3968,6 +3973,7 @@ function openLesson(n){
     bindTopicX(row); wrap.appendChild(row); row.querySelector(".ltp-t").focus();
   };
   $("#lesSlides").onclick=()=>{ $("#lesSave").onclick(); openSlides(n); };
+  $("#lesFab").onclick=()=>{ $("#lesSave").onclick(); const P=getPack(n); if(P) applyPack(n,P,false); if(!(LES(term,n).slides||[]).length){ toast("ئەم وانەیە هێشتا سلایدی نییە"); return; } closeStudent(); playSlides(term,n); };
   $("#lesAddLink").onclick=()=>{
     const url=$("#lesUrl").value.trim(); if(!url){ toast("لینک بنووسە"); return; }
     les.mats.push({id:uid(),kind:"link",sub:$("#lesSub").value,label:$("#lesLabel").value.trim()||url,url});
