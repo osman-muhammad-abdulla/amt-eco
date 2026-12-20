@@ -1254,7 +1254,9 @@ async function namesFromHash(){ const h=location.hash||""; if(!h.startsWith("#n=
     setTimeout(()=>toast("✅ "+kuNum(r.addS)+" ناوی قوتابی زیادکرا"+(isIOS&&!standalone?" · ئێستا: Share ← Add to Home Screen":"")),900);
   }catch(e){ console.warn("names link",e); setTimeout(()=>toast("⚠️ لینکی ناوەکان نەخوێنرایەوە"),900); } }
 async function syncFromHash(){ const h=location.hash||""; if(!h.startsWith("#sync=")) return;
-  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(isIOS&&!navigator.standalone){ try{ const m=document.querySelector('link[rel="manifest"]'); if(m) m.remove(); }catch(e){} }  /* iPhone لە Safari: لینکەکە دەمێنێتەوە تا Add to Home Screen ئایکۆنێکی بەستراو دروست بکات */
+  else { try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
   let o=null; try{ o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(6)))))); }catch(e){}
   if(!o||!/^https:\/\/script\.google(usercontent)?\.com\//.test(o.u||"")||!o.k){ setTimeout(()=>toast("⚠️ QR ـی هاوکاتکردن دروست نییە"),800); return; }
   const c=syncCfg(); if(c.url===o.u&&c.key===o.k){ setTimeout(()=>toast("☁️ ئەم ئامێرە پێشتر بەستراوەتەوە"),800); return; }
