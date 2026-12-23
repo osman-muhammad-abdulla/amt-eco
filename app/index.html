@@ -6707,6 +6707,7 @@ function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
   try{ const rv=reviveAll(); if(rv){ await store.set(KEY,JSON.stringify(S)); setTimeout(()=>toast("🔁 مێژووی "+rv+" قوتابی لە ئەرشیفەوە گەڕێنرایەوە"),1500); } }catch(e){ console.warn("revive",e); }
   if(S.view==="live"&&!syncOn()) S.view="room";
   try{ amtApplySubjects(); amtRunAddons(); }catch(e){ console.warn("amt",e); }
+  try{ const q=new URLSearchParams(location.search), qn=q.get("n"), qs=q.get("sync"); if(qn||qs) history.replaceState(null,"",location.pathname+"#"+(qn?"n="+qn:"sync="+encodeURIComponent(qs))); }catch(e){}  /* ?n= و ?sync= (بۆ لینکی ناو Word و پەیامەکان کە # لادەبەن) */
   await syncFromHash();
   await namesFromHash();
   render();
